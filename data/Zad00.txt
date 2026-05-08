@@ -1,0 +1,125 @@
+#Z 0001 Проверочная
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+
+A,B,C,T,SS:REAL
+M,N,I,I1,I2,ST:INTEGER
+X,Y,Y1:RLARRAY[20]
+S:STRINGARRAY[10]
+T1,T2:INTARRAY[20]
+S01,S02,S03,S04,S05,S06:STRING
+X1,X2,Y1,XY,S1,S2,Y2:REAL
+%V
+
+#G -generaciya peremennih
+
+P:=1
+Q:=2
+A:=Gener((P-Q)*10,(P+Q)*20,<>0)
+
+N:=5
+
+M:=GENER(-20,20,<>0)
+A:=M/10
+M:=GENER(-10,10,<>0)
+B:=M/10
+I1:=1
+I2:=15
+T1:=SLUCHCHISL(N,I1,I2)
+T2:=SLUCHCHISL(N,I1,I2)
+
+ST:=0
+FOR I:=1 TO N
+ST:=ST+T2[I]
+ENDFOR
+SS:=ST/N
+SS:=SQRT(SS)
+
+
+FOR I:=1 TO N
+X[I]:=T1[I]
+Y[I]:=A*X[I]+B
+Y1[I]:=Y[I]+(T2[I]-SS)/5
+ENDFOR
+
+S01:=TABLE(N,X,Y)
+
+X1:=0
+Y1:=0
+X2:=0
+Y2:=0
+XY:=0
+
+FOR I:=1 TO N
+X1:=X1+X[I]
+Y1:=Y1+Y[I]
+X2:=X2+X[I]*X[I]
+Y2:=Y2+Y[I]*Y[I]
+XY:=XY+X[I]*Y[I]
+ENDFOR
+
+S02:='Xs='+FLOATTOSTR(X1,6,2)
+S02:=S02+'  Ys='+FLOATTOSTR(Y1,7,4)
+S02:=S02+'  X2s='+FLOATTOSTR(X2,7,4)
+S02:=S02+'  XYs='+FLOATTOSTR(XY,7,4)
+S1:=SQRT(X2)
+S03:='S(x)='+FLOATTOSTR(S1,7,4)
+S03:=S03+'  S(y)='+FLOATTOSTR(Y2,7,4)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='x='
+
+%O
+
+%Z
+
+//******************* Z0501
