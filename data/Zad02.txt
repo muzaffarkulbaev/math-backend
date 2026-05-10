@@ -1,0 +1,1900 @@
+#Z 0201 Простейшее уравнение
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,X:INTEGER
+S01,S02,S03:STRING
+%V
+
+#G -generaciya peremennih
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20)
+X:=Gener(-20,20)
+C:=A*X
+C:=B+C
+S01:=VIR1(A,'x',B)
+
+S01:=S01+'='+INTTOSTR(C)
+
+S02:=VIR1(A,'x',0)
+S02:=S02+'='+INTTOSTR(C-B)
+S03:=INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0301
+
+#Z 0202 Уравнение с переносом
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,X:INTEGER
+S01,S02,S03:STRING
+%V
+
+#G -generaciya peremennih
+
+REPEAT
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+X:=Gener(-20,20)
+UNTIL A<>B
+
+D:=A*X
+D:=D+B
+E:=C*X
+D:=D-E
+
+S01:=VIR1(A,'x',B)
+S02:=VIR1(C,'x',D)
+
+S01:=S01+'='+S02
+
+E:=A-C
+S02:=VIR1(E,'x',0)
+E:=D-B
+S02:=S02+'='+INTTOSTR(E)
+
+
+S03:=INTTOSTR(X)
+
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0302
+
+
+#Z 0203 Уравнения со скобками
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,G,N,M,K,X:INTEGER
+S01,S02,S03,S04,S05:STRING
+%V
+
+#G -generaciya peremennih
+
+REPEAT
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(-20,20,<>0)
+
+N:=A*B
+G:=D*E
+N:=N-G
+X:=Gener(-20,20)
+UNTIL N<>0
+
+N:=B*X
+N:=N+C
+N:=N*A
+
+G:=E*X
+G:=G+F
+G:=D*G
+G:=N+G
+
+S01:=VIR1(B,'x',C)
+S02:=VIR1(E,'x',F)
+S04:=INTTOSTR(A)
+S04:=S04+UMN+'('+S01+')'
+
+N:=ABS(D)
+
+S04:=S04+PLMS(D,PLS,MNS,'')
+
+S04:=S04+INTTOSTR(N)+UMN+'('+S02+')'
+S04:=S04+'='
+S01:=S04+INTTOSTR(G)
+
+S02:=VIR1(A*B,'x',A*C)
+
+N:=D*E
+
+S02:=S02+PLMS(N,PLS,'','')
+
+S02:=S02+VIR1(N,'x',D*F)+'='+INTTOSTR(G)
+
+M:=A*B
+N:=D*E
+M:=M+N
+
+K:=A*C
+N:=D*F
+K:=K+N
+
+S03:=VIR1(M,'x',K)+'='+INTTOSTR(G)
+N:=G-K
+S04:=VIR1(M,'x',0)+'='+INTTOSTR(N)
+
+S05:=INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0303
+
+
+#Z 0204 Уравнение с переносом
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,N,M,P,K,R,X,Q:INTEGER
+S01,S02,S03,S04,S05:STRING
+%V
+
+#G -generaciya peremennih
+
+REPEAT
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(-20,20,<>0)
+
+X:=Gener(-20,20,<>0)
+
+
+M:=B*X+C
+M:=M*A
+N:=E*X+F
+N:=D*N
+M:=M+N
+
+N:=A*B
+N:=D*E+N
+
+UNTIL (N<>0)AND(M<>0)
+
+RAZLO(M,P,Q)
+
+M:=Gener(-20,20,<>0)
+
+K:=M*X
+N:=P-K
+
+S01:=VIR1(B,'x',C)
+S02:=VIR1(E,'x',F)
+S04:=INTTOSTR(A)
+S04:=S04+UMN+'('+S01+')'
+
+K:=ABS(D)
+//IF D>0
+//S04:=S04+PLS
+//ELSE
+//S04:=S04+MNS
+//ENDIF
+S04:=S04+PLMS(D,PLS,MNS,'')
+
+S04:=S04+INTTOSTR(K)+UMN+'('+S02+')'
+
+S02:=VIR1(M,'x',N)
+S02:=INTTOSTR(Q)+UMN+'('+S02+')'
+
+S01:=S04+'='+S02
+
+
+S02:=VIR1(A*B,'x',A*C)
+
+K:=D*E
+//IF K>0
+//S02:=S02+PLS
+//ELSE
+//ENDIF
+S02:=S02+PLMS(K,PLS,'','')
+
+S02:=S02+VIR1(K,'x',D*F)+'='
+S02:=S02+VIR1(Q*M,'x',Q*N)
+
+K:=A*B
+P:=D*E
+
+P:=K+P
+
+R:=A*C
+K:=D*F
+
+R:=R+K
+
+S03:=VIR1(P,'x',R)+'='+VIR1(Q*M,'x',Q*N)
+K:=Q*M
+P:=P-K
+K:=Q*N
+R:=K-R
+
+S04:=INTTOSTR(P)+'x='+INTTOSTR(R)
+
+S05:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0304
+
+
+#Z 0205 С переносом деления
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,P,F,M,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+
+X:=Gener(-20,20,<>0)
+
+M:=(A*X+B)*E
+
+RAZLO(M,P,C)
+F:=P-D*X
+
+S01:=VIR1(A,'x',B)
+
+S01:='('+S01+')'
+S03:=S01+':'+INTTOSTSKOB(C)
+
+S02:=VIR1(D,'x',F)
+S02:='('+S02+')'
+S04:=S02+':'+INTTOSTSKOB(E)
+
+S05:=S03+' = '+S04
+
+S06:=S01+UMN+INTTOSTSKOB(E)+' = '+S02+UMN+INTTOSTSKOB(C)
+A:=A*E
+B:=B*E
+D:=D*C
+F:=F*C
+
+S07:=VIR1(A,'x',B)+' = '+VIR1(D,'x',F)
+
+S08:=VIR1(A-D,'x',0)+' = '+INTTOSTR(F-B)
+
+S09:='x= '+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S05
+%F
+  
+#P Podskazki 
+
+PDS01:=S05
+PDS02:=S06
+PDS03:=S07
+PDS04:=S08
+PDS05:=S09
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0305
+
+#Z 0206 Уравнение со скобками
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,N,M,P,Q,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(-20,20,<>0)
+
+X:=Gener(-20,20,<>0)
+
+N:=C*X+D*(E*X+F)
+M:=A*X+B*N
+
+S01:=VIR1(E,'x',F)
+S02:=VIR1(C,'x',D)
+S03:=S02+UMN+'('+S01+')'
+S04:=VIR1(A,'x',B)
+S05:=S04+UMN+'('+S03+')'
+S06:=S05+' = '+INTTOSTR(M)
+
+P:=E*D
+Q:=F*D
+
+S01:=VIR1(P,'x',Q)
+S02:=VIR1(C,'x',0)
+
+//IF P>0
+//S03:=S02+'+'+S01
+//ELSE
+//S03:=S02+S01
+//ENDIF
+
+S03:=S02+PLMS(P,PLS,'','')+S01
+
+S07:=S04+UMN+'('+S03+')'+' = '+INTTOSTR(M)
+
+C:=C+P
+S01:=VIR1(C,'x',Q)
+S08:=S04+UMN+'('+S01+')'+' = '+INTTOSTR(M)
+
+P:=B*C
+Q:=B*Q
+S01:=VIR1(P,'x',Q)
+
+//IF P>0
+//S01:='+'+S01
+//ELSE
+//S01:=S01
+//ENDIF
+S01:=PLMS(P,PLS,'','')
+S01:=S01+VIR1(P,'x',Q)
+S04:=VIR1(A,'x',0)
+S09:=S04+S01+' = '+INTTOSTR(M)
+
+S02:='x= '+INTTOSTR(X)
+P:=A+P
+S01:=VIR1(P,'x',Q)+' = '+INTTOSTR(M)
+
+S03:=VIR1(P,'x',0)+' = '+INTTOSTR(M-Q)
+
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S06
+%F
+  
+#P Podskazki 
+
+PDS01:=S06
+PDS02:=S07
+PDS03:=S08
+PDS04:=S09
+PDS05:=S10
+PDS06:=S01
+PDS07:=S03
+PDS08:=S02
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0306
+
+#Z 0207 Уравнение с несколькими скобками
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,X,B,C,D,E,F,G,K:INTEGER
+S01,S02,S03,S04,S06,S07,S08,S09,S10:STRING
+%V
+
+#G -generaciya peremennih
+
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(-20,20,<>0)
+
+G:=(E*F-D)*C-B
+RAZLO(G,A,X)
+
+S01:=VIR1(A,'x',B)
+S02:='('+S01+'):'+INTTOSTSKOB(C)
+S03:=S02+INTTOSTRZN(D)
+S04:='('+S03+'):'+INTTOSTSKOB(E)
+S06:=S04+' = '+INTTOSTR(F)
+S07:=S03+'='+INTTOSTR(F*E)
+S08:=S02+'='+INTTOSTR(F*E-D)
+S09:=S01+'='+INTTOSTR((F*E-D)*C)
+
+S10:=VIR1(A,'x',0)+'='+INTTOSTR((F*E-D)*C-B)
+S01:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S06
+%F
+  
+#P Podskazki 
+
+PDS01:=S06
+PDS02:=S07
+PDS03:=S08
+PDS04:=S09
+PDS05:=S10
+PDS06:=S01
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0307
+
+#Z 0208 Уравнение с дробями
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,N,M,P,X:INTEGER
+D1,D2,D3:FRACTION
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(2,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(2,20,<>0)
+X:=Gener(-20,20,<>0)
+M:=A*X+B
+N:=D*x+E
+
+D1:=INT3TODRB(0,M,C)
+D2:=INT3TODRB(0,N,F)
+D3:=SLOGDRB(D1,D2)
+PRIVED(D3)
+S01:=VIR1(A,'x',B)
+S02:=VIR1(D,'x',E)
+S03:=INTTOSTR(C)
+S04:=INTTOSTR(F)
+
+S05:=STRTOFRAC(S01,S03)
+S06:=STRTOFRAC(S02,S04)
+S07:=S05+'+'+S06+'='+DRBTOSTR(D3)
+
+S01:=VIR1(A*F,'x',B*F)
+S02:=VIR1(D*c,'x',E*C)
+S03:=INTTOSTR(C*F)
+S04:=INTTOSTR(F*C)
+
+S05:=STRTOFRAC(S01,S03)
+S06:=STRTOFRAC(S02,S04)
+S08:=S05+'+'+S06+'='+DRBTOSTR(D3)
+
+M:=A*F+D*C
+N:=B*F+C*E
+
+S01:=VIR1(M,'x',N)
+S05:=STRTOFRAC(S01,S03)
+D3:=NEPRAV(D3)
+S09:=S05+'='+DRBTOSTR(D3)
+
+P:=M*X+N
+
+S10:=S01+'='+INTTOSTR(P)
+
+
+S01:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+%U
+
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S07
+%F
+  
+#P Podskazki 
+
+PDS01:=S07
+PDS02:=S08
+PDS03:=S09
+PDS04:=S10
+PDS05:=S01
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0308
+
+#Z 0209 Раскытие нескольких скобок
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,G,H,N,M,P,Q,K,R,L,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-22,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+F:=Gener(-22,20,<>0)
+G:=Gener(-20,20,<>0)
+H:=Gener(-22,20,<>0)
+
+
+M:=Gener(-20,20,<>0)
+N:=Gener(-22,20,<>0)
+P:=Gener(-20,20,<>0)
+Q:=Gener(-22,20,<>0)
+
+X:=Gener(-20,20,<>0)
+
+K:=(A*X+B)*P+(C*X+D)*Q
+R:=(E*X+F)*M+(G*X+H)*N
+L:=K-R
+
+S01:='('+VIR1(A,'x',B)+')'
+S02:='('+VIR1(C,'x',D)+')'
+S03:='('+VIR1(E,'x',F)+')'
+S04:='('+VIR1(G,'x',H)+')'
+
+S05:=INTTOSTR(P)+UMN+S01
+S05:=S05+INTTOSTRZN(Q)+UMN+S02
+S05:=S05+'='+INTTOSTR(M)+UMN+S03
+S05:=S05+INTTOSTRZN(N)+UMN+S04
+S05:=S05+INTTOSTRZN(L)
+
+S01:=VIR1(A*P,'x',B*P)
+S02:=VIR1SZ(C*Q,'x',D*Q)
+S03:=VIR1(E*M,'x',F*M)
+S04:=VIR1SZ(G*N,'x',H*N)
+
+S07:=S01+S02+'='+S03+S04+INTTOSTRZN(L)
+
+S01:=VIR1(A*P,'x',0)
+S02:=VIR1SZ(C*Q,'x',0)
+S03:=VIR1SZ((-1)*E*M,'x',0)
+S04:=VIR1SZ((-1)*G*N,'x',0)
+
+S08:=S01+S02+S03+S04+'='+INTTOSTRZN(L)
+S08:=S08+INTTOSTRZN((-1)*B*P)+INTTOSTRZN((-1)*Q*D)
+S08:=S08+INTTOSTRZN(M*F)+INTTOSTRZN(N*H)
+
+K:=A*P+C*Q-E*M-G*N
+R:=L-B*P-Q*D+M*F+N*H
+
+S09:=VIR1(K,'x',0)+'='+INTTOSTR(R)
+
+
+S06:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+P*A+Q*C<>M*E+N*G
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S05
+%F
+  
+#P Podskazki 
+
+PDS01:=S05
+PDS02:=S07
+PDS03:=S08
+PDS04:=S09
+PDS05:=S06
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0309
+
+
+#Z 0210 Уравнение с разностью квадратов
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,N,M,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+X:=Gener(-22,20,<>0)
+C:=(X+A)*(X+A)-(X+B)*(X+B)
+
+S01:='('+VIR1(1,'x',A)+')'
+UPRSKOB(S01)
+S02:='('+VIR1(1,'x',B)+')'
+UPRSKOB(S02)
+S03:=INTTOSTR(2)
+S04:=STRSQUARE(S01)+'-'
+S04:=S04+STRSQUARE(S02)+'='
+S04:=S04+INTTOSTR(C)
+
+S05:=VIR2(1,'x',2*A,A*A)
+S05:=S05+'-('+VIR2(1,'x',2*B,B*B)+') = '+INTTOSTR(C)
+M:=2*A-2*B
+N:=A*A-B*B
+S06:=VIR1(M,'x',N)+'='+INTTOSTR(C)
+
+S07:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+A<>B
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S04
+%F
+  
+#P Podskazki 
+
+PDS01:=S05
+PDS02:=S06
+PDS03:=S07
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0310
+
+#Z 0211 С умножением и квадратом
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,N,M,K,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+
+X:=Gener(-22,20,<>0)
+M:=A*C
+N:=A*D+B*C
+K:=(A*X+B)*(C*X+D)-M*X*X-E*X
+
+S01:='('+VIR1(A,'x',B)+')'
+//UPRSKOB(S01)
+S02:='('+VIR1(C,'x',D)+')'
+//UPRSKOB(S02)
+S02:=S01+UMN+S02
+
+S03:=VIR2(M,'x',E,K)
+
+S04:=S02+' = '+S03
+
+S05:=VIR2(M,'x',N,B*D)+' = '+S03
+S06:=VIR1(N-E,'x',0)+' = '+INTTOSTR(K-B*D)
+
+
+S07:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+N<>E
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S04
+%F
+  
+#P Podskazki 
+
+PDS01:=S05
+PDS02:=S06
+PDS03:=S07
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+%Z
+
+//******************* Z0311
+
+
+#Z 0212 С квадратами
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,N,M,X:INTEGER
+S01,S02,S03,S04,S05,S06:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+X:=Gener(-22,20,<>0)
+
+M:=(A*X+B)*(A*X+B)
+N:=(A*X+C)*(A*X+C)
+
+D:=N-M
+
+S01:='('+VIR1(A,'x',B)+')'
+S02:='('+VIR1(A,'x',C)+')'
+
+S02:=STRSQUARE(S01)+' = '+STRSQUARE(S02)+INTTOSTRZN(D)
+
+S03:=VIR2(A*A,'x',2*A*B,B*B)
+S04:=VIR2(A*A,'x',2*A*C,C*C)
+
+S05:=S03+' = '+S04+INTTOSTR(D)
+
+S06:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+B<>C
+D<>0
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S02
+PDS02:=S05
+PDS03:=S06
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0312
+
+
+#Z 0213 Уравнение с дробями в ответе
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,E:INTEGER
+D1:FRACTION
+S01,S02,S03,S04:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+
+E:=C-B
+D1:=INT3TODRB(0,E,A)
+PRIVED(D1)
+
+S01:=FRACTOSTR(D1)
+S02:=VIR1(A,'x',B)+'='+INTTOSTR(C)
+ 
+S03:=VIR1(A,'x',0)+'='+INTTOSTR(E)
+S04:='x='+DRBTOSTR(D1)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S02
+PDS02:=S03
+PDS03:=S04
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=2
+Kolx:=1
+Kolp:=0
+X01:=S01
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+
+//******************* Z0313
+
+
+#Z 0214 Раскрытие произведений
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,G,H,N,M,P,Q,K,R,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+
+K:=A*C
+RAZLO(K,E,G)
+
+F:=Gener(-20,20,<>0)
+H:=Gener(-20,20,<>0)
+X:=Gener(-20,20,<>0)
+
+S01:=VIR1(A,'x',B)
+S01:=VSKOBKI(S01)
+S02:=VIR1(C,'x',D)
+S02:=VSKOBKI(S02)
+S03:=S01+UMN+S02
+
+S04:=VIR1(E,'x',F)
+S04:=VSKOBKI(S04)
+S05:=VIR1(G,'x',H)
+S05:=VSKOBKI(S05)
+S06:=S04+UMN+S05
+S07:=s03+MNS+S06
+
+M:=(A*X+B)*(C*X+D)
+N:=(E*X+F)*(G*X+H)
+P:=M-N
+
+S07:=S07+' = '+INTTOSTR(P)
+
+S08:=VIR2(A*C,'x',A*D+B*C,B*D)
+S08:=VSKOBKI(S08)
+S09:=VIR2(E*G,'x',E*H+F*G,F*H)
+S09:=VSKOBKI(S09)
+
+S08:=S08+MNS+S09+'='+INTTOSTR(P)
+Q:=A*D+B*C-(E*H+F*G)
+R:=B*D-F*H
+S09:=VIR1(Q,'x',R)+'='+INTTOSTR(P)
+S10:='x='+INTTOSTR((P-R)/Q)
+
+%G
+
+#U  usloviya
+Q<>0
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S07
+%F
+  
+#P Podskazki 
+
+PDS01:=S07
+PDS02:=S08
+PDS03:=S09
+PDS04:=S10
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+
+//******************* Z0314
+
+#Z 0215 С раскрытием квадратов
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,F,X:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+E:=Gener(-20,20,<>0)
+X:=Gener(-20,20,<>0)
+
+S01:=VIR1(1,'x',B)
+S01:=VSKOBKI(S01)
+S01:=VIR2(A,S01,0,0)
+
+S02:=VIR1(1,'x',D)
+S02:=VSKOBKI(S02)
+S02:=VIR2SZ(C,S02,0,0)
+
+//IF C>0
+//S03:=S01+'+'+S02 
+//ELSE
+//S03:=S01+S02 
+//ENDIF
+
+S03:=S01+S02
+
+F:=A*(X+B)*(X+B)+C*(X+D)*(X+D)-(A+C)*(X+E)*(X+E)
+
+S04:=VIR1(1,'x',E)
+S04:=VSKOBKI(S04)
+S04:=VIR2(A+C,S04,0,F)
+
+S04:=S03+' = '+S04
+
+S05:=VIR2(1,'x',2*B,B*B)
+S05:=VSKOBKI(S05)
+
+S06:=VIR2(1,'x',2*D,D*D)
+S06:=VSKOBKI(S06)
+
+//IF C>0
+//S07:=VIR1(A,S05,0)+'+'+VIR1(C,S06,0)
+//ELSE
+//S07:=VIR1(A,S05,0)+VIR1(C,S06,0)
+//ENDIF
+S07:=VIR1(A,S05,0)+VIR1SZ(C,S06,0)
+
+S08:=VIR2(1,'x',2*E,E*E)
+S08:=VSKOBKI(S08)
+S07:=S07+'='+VIR1(A+C,S08,F)
+
+S05:=VIR2(A,'x',2*B*A,B*B*A)
+S06:=VIR2SZ(C,'x',2*D*C,D*D*C)
+
+//IF C>0
+//S08:=S05+'+'+S06
+//ELSE
+//S08:=S05+S06
+//ENDIF
+S08:=S05+S06
+
+S09:=VIR2(A+C,'x',2*(A+C)*E,(A+C)*E*E)
+S10:=S08+'='VIR1(1,S09,F)
+
+
+S01:=VIR1(2*A*B+2*C*D,'x',A*B*B+C*D*D)
+S02:=VIR1(2*(A+C)*E,'x',(A+C)*E*E+F)
+S03:=S01+' = '+S02
+
+S01:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+A+C<>0
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S04
+%F
+  
+#P Podskazki 
+
+PDS01:=S04
+PDS02:=S07
+PDS03:=S10
+PDS04:=S03
+PDS05:=S01
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0315
+
+
+#Z 0216 с суммой квадратов
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,D,E,N,M,X:INTEGER
+S01,S02,S03,S04,S05,S06:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=Gener(-20,20,<>0)
+B:=Gener(-20,20,<>0)
+C:=Gener(-20,20,<>0)
+D:=Gener(-20,20,<>0)
+X:=Gener(-20,20,<>0)
+
+E:=(X+A)*(X+A)+(X+B)*(X+B)-(X+C)*(X+C)-(X+D)*(X+D)
+
+S01:=VIR1(1,'x',A)
+S01:=VSKOBKI(S01)
+S01:=VIR2(1,S01,0,0)
+
+S02:=VIR1(1,'x',B)
+S02:=VSKOBKI(S02)
+S02:=VIR2(1,S02,0,0)
+
+S03:=S01+'+'+S02+'='
+
+S01:=VIR1(1,'x',C)
+S01:=VSKOBKI(S01)
+S01:=VIR2(1,S01,0,0)
+
+S02:=VIR1(1,'x',D)
+S02:=VSKOBKI(S02)
+S02:=VIR2(1,S02,0,0)
+
+S03:=s03+S01+'+'+S02+INTTOSTRZN(E)
+
+S01:=VIR2(1,'x',2*A,A*A)
+S02:=VIR2(1,'x',2*B,B*B)
+
+S04:=S01+'+'+S02+'='
+
+S01:=VIR2(1,'x',2*C,C*C)
+S02:=VIR2(1,'x',2*D,D*D)
+
+S04:=S04+S01+'+'+S02+INTTOSTRZN(E)
+
+S01:=VIR1(2*A+2*B,'x',A*A+B*B)
+S02:=VIR1(2*D+2*C,'x',C*C+D*D+E)
+
+S05:=S01+'='+S02
+
+M:=2*A+2*B-2*D-2*C
+N:=C*C+D*D+E-A*A-B*B
+S06:=VIR1(M,'x',0)+' = '+INTTOSTR(N)
+
+S01:='x='+INTTOSTR(X)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S03
+%F
+  
+#P Podskazki 
+
+PDS01:=S03
+PDS02:=S04
+PDS03:=S05
+PDS04:=S06
+PDS05:=S01
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+//******************* Z0316
+
+#Z 0217 Уравнения с дробями
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,B,C,X:INTEGER
+D1,D2,D3,D4,D5,D6,D7,D9:FRACTION
+S01,S02,S03,S04,S05:STRING
+%V
+
+#G -generaciya peremennih
+
+
+A:=Gener(1,20)
+B:=Gener(1,20)
+C:=Gener(1,20)
+PORYADOK(B,C)
+SOCRASH(B,C)
+D1:=INT3TODRB(A,B,C)
+
+A:=Gener(1,20)
+B:=Gener(1,20)
+C:=Gener(1,20)
+PORYADOK(B,C)
+SOCRASH(B,C)
+D2:=INT3TODRB(A,B,C)
+
+A:=Gener(1,20)
+B:=Gener(1,20)
+C:=Gener(1,20)
+PORYADOK(B,C)
+SOCRASH(B,C)
+D3:=INT3TODRB(A,B,C)
+
+X:=Gener(1,20)
+
+D5:=INT3TODRB(X,0,1)
+
+D6:=UMNDRB(D1,D5)
+D7:=UMNDRB(D3,D5)
+D9:=SLOGDRB(D6,D2)
+D4:=VICHITDRB(D9,D7)
+
+S01:=DRBTOSTR(D1)+UMN+'x+'+DRBTOSTR(D2)+'='+DRBTOSTR(D3)+UMN+'x'
+A:=D4.INT
+S01:=S01+PLMS(A,PLS,'','')
+S01:=S01+DRBTOSTR(D4)
+S02:='x='+INTTOSTR(X)
+
+S03:='('+DRBTOSTR(D1)+MNS+DRBTOSTR(D3)+')x = '+DRBTOSTR(D4)
+A:=D2.INT
+S03:=S03+PLMS(A,MNS,'','')
+S03:=S03+DRBTOSTR(D2)
+S02:='x='+INTTOSTR(X)
+
+D5:=VICHITDRB(D1,D3)
+D6:=VICHITDRB(D4,D2)
+
+S04:=DRBTOSTR(D5)+'x = '+DRBTOSTR(D6)
+
+S05:='x='+DRBTOSTR(D6)+DEL+'('+DRBTOSTR(D5)+')'
+
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S03
+PDS03:=S04
+PDS04:=S05
+PDS05:=S02
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+
+//******************* Z0317
+
+#Z 0218 Уравнения с дробями
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+M,N,F,X,A,B,E,D,C:INTEGER
+S01,S02,S03,S04,S05:STRING
+%V
+
+#G -generaciya peremennih
+
+M:=Gener(1,20)
+N:=Gener(1,20)
+F:=M+N
+A:=Gener(1,20)
+X:=A*N
+B:=Gener(1,20)
+E:=Gener(1,20)
+D:=Gener(1,20)
+C:=(B*M-X-E)*D-X
+
+S01:='x'+INTTOSTRZN(C)
+S01:=STRTOFRAC(S01,INTTOSTR(D))
+S01:=S01+'+x+'+INTTOSTR(E)
+S01:=STRTOFRAC(S01,INTTOSTR(B))
+S01:=S01+' + '+STRTOFRAC(' x ',INTTOSTR(A))
+S01:=S01+' = '+INTTOSTR(F)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S03
+PDS03:=S04
+PDS04:=S05
+PDS05:=S02
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='rez='
+%O
+
+%Z
+
+
+//******************* Z0318

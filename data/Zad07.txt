@@ -1,0 +1,779 @@
+#Z 0701 Для двух элементов
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,N1,N2,N3,A1,A2,A3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+REPEAT
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+UNTIL N1<>N2
+
+N3:=GENER(1,100,<>0)
+
+A1:=A+(N1-1)*D
+A2:=A+(N2-1)*D
+A3:=A+(N3-1)*D
+
+S01:='a'+STRSUB(N1)+'='+INTTOSTR(A1)
+S02:='a'+STRSUB(N2)+'='+INTTOSTR(A2)
+
+S03:='a'+STRSUB('1')+' + '+INTTOSTR(N1-1)+UMN+'d ='+INTTOSTR(A1)
+S04:='a'+STRSUB('1')+' + '+INTTOSTR(N2-1)+UMN+'d ='+INTTOSTR(A2)
+
+S05:=INTTOSTR(N1-N2)+UMN+'d ='+INTTOSTR(A1-A2)
+S06:='d = '+INTTOSTR(D)
+S07:='a'+STRSUB('1')+' = '+INTTOSTR(A1)+'-'+INTTOSTR(N1-1)+UMN+INTTOSTSKOB(D)
+S07:=S07+'='+INTTOSTR(A)
+
+S08:='a'+STRSUB(N3)+'= a'+STRSUB('1')+' + '+INTTOSTR(N3-1)+UMN+'d ='
+S08:=S08+INTTOSTR(A)+' + '+INTTOSTR(N3-1)+UMN+INTTOSTSKOB(D)+' = '+INTTOSTR(A3)
+S09:='a'+STRSUB(N3)+'='
+S10:='d =?   a'+STRSUB('1')+' = ? '+S09+' = ?'
+
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+ZAD03:=S10
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=3
+TipOtv:=3
+Kolx:=3
+Kolp:=0
+
+X01:=A
+X02:=D
+X03:=A3
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='d='
+NPS02:='a'+STRSUB('1')+'='
+NPS03:=S09
+%O
+%Z
+//******************* Z0901
+
+#Z 0702 Для сумм по два элемента
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,N1,N2,N3,N4,N5,A1,A2,A3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11:STRING
+
+%V
+
+#G -generaciya peremenni
+
+REPEAT
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+N3:=GENER(1,100,<>0)
+N4:=GENER(1,100,<>0)
+UNTIL N1+N2<>N3+N4
+
+N5:=GENER(1,100,<>0)
+
+A1:=2*A+(N1+N2-2)*D
+A2:=2*A+(N3+N4-2)*D
+A3:=A+(N5-1)*D
+
+S01:='a'+STRSUB(N1)+' + a'+STRSUB(N2)+' = '+INTTOSTR(A1)
+S02:='a'+STRSUB(N3)+' + a'+STRSUB(N4)+' = '+INTTOSTR(A2)
+
+S03:='a'+STRSUB('1')+' + '+INTTOSTR(N1-1)+UMN+'d +'
+S03:=S03+'a'+STRSUB('1')+' + '+INTTOSTR(N2-1)+UMN+'d ='+INTTOSTR(A1)
+
+S04:='a'+STRSUB('1')+' + '+INTTOSTR(N3-1)+UMN+'d +'
+S04:=S04+'a'+STRSUB('1')+' + '+INTTOSTR(N4-1)+UMN+'d ='+INTTOSTR(A2)
+
+S05:='2'+UMN+'a'+STRSUB('1')+' + '+INTTOSTR(N1+N2-2)+UMN+'d ='+INTTOSTR(A1)
+S06:='2'+UMN+'a'+STRSUB('1')+' + '+INTTOSTR(N3+N4-2)+UMN+'d ='+INTTOSTR(A2)
+
+S07:=INTTOSTR(N1+N2-N3-N4)+UMN+'d ='+INTTOSTR(A1-A2)
+S08:='d = '+INTTOSTR(D)
+S09:='2'+UMN+'a'+STRSUB('1')+' = '+INTTOSTR(A1)+'-'+INTTOSTR(N1+N2-2)+UMN+INTTOSTSKOB(D)
+S09:=S09+'='+INTTOSTR(2*A)
+S09:=S09+'   a'+STRSUB('1')+'='+INTTOSTR(A)
+
+S10:='a'+STRSUB(N5)+'= a'+STRSUB('1')+' + '+INTTOSTR(N5-1)+UMN+'d ='
+S10:=S10+INTTOSTR(A)+' + '+INTTOSTR(N5-1)+UMN+INTTOSTSKOB(D)+' = '+INTTOSTR(A3)
+
+S11:='a'+STRSUB(N5)+'='
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+PDS09:=S09
+PDS10:=S10
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=3
+Kolx:=3
+Kolp:=0
+
+X01:=A
+X02:=D
+X03:=A3
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='d='
+NPS02:='a'+STRSUB('1')+'='
+NPS03:=S11
+
+%O
+
+%Z
+
+//******************* Z0902
+
+#Z 0703 Для сумм элементов и разности
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,N1,N2,N3,N4,N5,A1,A2,A3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+REPEAT
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+UNTIL N1<>N2
+
+A1:=(2*A+(N1-1)*D)*N1/2
+A2:=2*A+(N2-1)*D
+A3:=(2*A+(N2-1)*D)*N2/2
+
+S01:='S'+STRSUB(N1)+' = '+INTTOSTR(A1)
+S02:='d'+' = '+INTTOSTR(D)
+
+S03:='S'+STRSUB('n')+' = '
+S04:='2'+UMN+'a'+STRSUB('1')+'+(n-1)'+UMN+'d'
+S03:=S03+STRTOFRAC(S04,'2')+UMN+'n'
+
+S04:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N1-1)+UMN+INTTOSTSKOB(D)
+S04:=STRTOFRAC(S04,'2')+UMN+INTTOSTR(N1)+' = '+INTTOSTR(A1)
+
+S05:='(2'+UMN+'a'+STRSUB('1')+INTTOSTRZN(D*(N1-1))+')'+UMN+INTTOSTR(N1)
+S05:=S05+' = '+INTTOSTR(2*A1)
+
+S06:='a'+STRSUB('1')+'='+INTTOSTR(A)
+S07:='a'+STRSUB(N2)+'='+INTTOSTR(A2)
+
+S07:='a'+STRSUB(N2)+'= a'+STRSUB('1')+' + '+INTTOSTR(N2-1)+UMN+'d ='
+S07:=S07+INTTOSTR(A)+' + '+INTTOSTR(N2-1)+UMN+INTTOSTSKOB(D)+' = '+INTTOSTR(A2)
+
+S08:='S'+STRSUB(N2)+'='+INTTOSTR(A3)
+
+S08:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N2-1)+UMN+INTTOSTSKOB(D)
+S08:='S'+STRSUB(N2)+' = '+STRTOFRAC(S08,'2')+UMN+INTTOSTR(N2)+' = '+INTTOSTR(A3)
+
+S09:='a'+STRSUB(N2)+'='
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=3
+Kolx:=3
+Kolp:=0
+
+X01:=A
+X02:=A2
+X03:=A3
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='a'+STRSUB('1')+'='
+NPS02:=S09
+NPS03:='S'+STRSUB(N2)+'='
+
+%O
+
+%Z
+
+//******************* Z0903
+
+
+#Z 0704 Для двух сумм
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,N1,N2,N3,N4,N5,A1,A2,A3,A11,A12:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+REPEAT
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+UNTIL N1<>N2
+
+A1:=(2*A+(N1-1)*D)*N1/2
+A2:=(2*A+(N2-1)*D)*N2/2
+
+S01:='S'+STRSUB(N1)+' = '+INTTOSTR(A1)
+S02:='S'+STRSUB(N2)+' = '+INTTOSTR(A2)
+
+S03:='S'+STRSUB('n')+' = '
+S04:='2'+UMN+'a'+STRSUB('1')+'+(n-1)'+UMN+'d'
+S03:=S03+STRTOFRAC(S04,'2')+UMN+'n'
+
+S04:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N1-1)+UMN+'d'
+S04:=STRTOFRAC(S04,'2')+UMN+INTTOSTR(N1)+' = '+INTTOSTR(A1)
+
+S05:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N2-1)+UMN+'d'
+S05:=STRTOFRAC(S05,'2')+UMN+INTTOSTR(N2)+' = '+INTTOSTR(A2)
+
+
+A11:=(2*A1)/N1
+A12:=(2*A2)/N2
+
+S06:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N1-1)+UMN+'d = '+INTTOSTR(A11)
+S07:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N2-1)+UMN+'d = '+INTTOSTR(A12)
+
+S08:=INTTOSTR(N1-N2)+UMN+'d = '+INTTOSTR(A11-A12)
+S08:=S08+'    d='+INTTOSTR(D)
+
+s09:='2'+UMN+'a'+STRSUB('1')+'='+INTTOSTR(A11)+'-'+INTTOSTR(N1-1)+UMN+INTTOSTSKOB(D)
+S09:=S09+'  a'+STRSUB('1')+' = '+INTTOSTR(A)
+
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+PDS09:=S09
+
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=3
+Kolx:=2
+Kolp:=0
+
+X01:=A
+X02:=D
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='a'+STRSUB('1')+'='
+NPS02:='d='
+
+%O
+
+%Z
+
+//******************* Z0904
+
+#Z 0705 Нахождение количества
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,N1,N2,N3,N4,N5,A1,K1,K2,K3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+
+A1:=(2*A+(N1-1)*D)*N1/2
+
+S01:='a'+STRSUB('1')+' = '+INTTOSTR(A)
+S01:=S01+'    d='+INTTOSTR(D)
+
+S02:='S'+STRSUB('n')+' = '+INTTOSTR(A1)
+
+S03:='S'+STRSUB('n')+' = '
+S04:='2'+UMN+'a'+STRSUB('1')+'+(n-1)'+UMN+'d'
+S03:=S03+STRTOFRAC(S04,'2')+UMN+'n'
+
+S04:='2'+UMN+INTTOSTSKOB(A)+'+(n-1)'+UMN+INTTOSTSKOB(D)
+S04:=STRTOFRAC(S04,'2')+UMN+'n'+' = '+INTTOSTR(A1)
+
+S05:='('+INTTOSTR(2*A)+'+(n-1)'+UMN+INTTOSTSKOB(D)+')'+UMN+'n'+' = '+INTTOSTR(2*A1)
+
+S06:=INTTOSTSKOB(D)+UMN+STRSQUARE('n')+'+'+INTTOSTSKOB(2*A-D)+'n'+' = '+INTTOSTR(2*A1)
+
+K1:=D
+K2:=2A-D
+K3:=-2*A1
+SOCRASH3(K1,K2,K3)
+
+S07:=VIR2SZ(K1,'d',K2,K3)+' =0'
+S08:='n='+INTTOSTR(N1)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+PDS09:=S09
+
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+
+X01:=N1
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='n='
+
+
+%O
+
+%Z
+
+//******************* Z0905
+
+#Z 0706 Нахождение суммы
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,D1,D2,D3,N1,N2,N3,N4,N5,A1,A2,A3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+REPEAT
+D:=GENER(2,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+UNTIL N1<>N2
+
+PORYADOK(N1,N2)
+D3:=D-1
+D1:=GENER(1,D3,<>0)
+D2:=GENER(1,D3,<>0)
+
+A1:=N1*D
+A2:=N2*D
+
+N3:=N2-N1+1
+A3:=(A1+A2)*N3/2
+
+S01:='Find the sum number between '+INTTOSTR(A1-D1)+' and ' +INTTOSTR(A2+D2)
+S02:='divisiable by '+INTTOSTR(D)
+
+S03:='a'+STRSUB('1')+' = '+INTTOSTR(A1)
+S03:=S03+'   a'+STRSUB('n')+' = '+INTTOSTR(A2)
+
+S04:='('+INTTOSTR(A2)+'-'+INTTOSTR(A1)+')'
+S05:=INTTOSTR(D)
+S04:='n='+STRTOFRAC(S04,S05)+INTTOSTR(N3)
+
+S05:='('+INTTOSTR(A2)+'+'+INTTOSTR(A1)+')'
+S05:='S='+STRTOFRAC(S05,'2')+UMN+INTTOSTR(N3)+' = '+INTTOSTR(A3)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+
+X01:=A3
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='S='
+
+%O
+
+%Z
+
+//******************* Z0906
+
+#Z 0707 Нахождение для элемента и суммы
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+A,D,D1,D2,D3,N1,N2,N3,N4,N5,A1,A2,A3:INTEGER
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10:STRING
+
+%V
+
+#G -generaciya peremenni
+
+D:=GENER(-20,20,<>0)
+A:=GENER(-20,20,<>0)
+N1:=GENER(1,100,<>0)
+N2:=GENER(1,100,<>0)
+
+A1:=A+(N1-1)*D
+A2:=(2*A+(N2-1)*D)*N2/2
+
+S01:='a'+STRSUB(N1)+'='+INTTOSTR(A1)
+S02:='S'+STRSUB(N2)+'='+INTTOSTR(A2)
+
+S03:='a'+STRSUB('1')+' + '+INTTOSTR(N1-1)+UMN+'d ='+INTTOSTR(A1)
+
+S05:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N2-1)+UMN+'d'
+S04:=STRTOFRAC(S05,'2')+UMN+INTTOSTR(N2)+' = '+INTTOSTR(A2)
+
+S05:='2'+UMN+'a'+STRSUB('1')+'+'+INTTOSTR(N2-1)+UMN+'d = '+INTTOSTR(2*A2/N2)
+S06:='2'+UMN+'a'+STRSUB('1')+' + '+INTTOSTR(2*(N1-1))+UMN+'d ='+INTTOSTR(2*A1)
+S07:=INTTOSTR(N2-2*N1+1)+'d = '+INTTOSTR(2*A2/N2-2*A1)+'      d = '+INTTOSTR(D)
+
+S08:='a'+STRSUB('1')+' = '+INTTOSTR(A1)+'-'+INTTOSTR(N1-1)+UMN+INTTOSTSKOB(D)
+S08:=S08+'='+INTTOSTR(A)
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+ZAD02:=S02
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+PDS04:=S04
+PDS05:=S05
+PDS06:=S06
+PDS07:=S07
+PDS08:=S08
+PDS09:=S09
+
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=2  
+TipOtv:=1
+Kolx:=2
+Kolp:=0
+
+X01:=D
+X02:=A
+
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='d='
+NPS02:='a'+STRSUB('1')+'='
+
+%O
+
+%Z
+
+//******************* Z0907
+
+
+
+
+
+
+

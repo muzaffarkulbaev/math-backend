@@ -1,0 +1,209 @@
+#Z 0501 С вынеснением и сокращением корня
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+
+A,B,C,D,E,X,A1,B1,C1,D1,A2,B2,C2,D2:INTEGER
+
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=GENER(2,10,<>0)
+B:=GENER(2,10,<>0)
+D:=GENER(2,10,<>0)
+E:=GENER(2,10,<>0)
+X:=GENER(2,10,<>0)
+C:=D*X-A+B
+
+A2:=A*A
+B2:=B*B
+D2:=D*D
+C2:=C*C
+
+A1:=A*A*E
+B1:=B*B*E
+D1:=D*D*E
+C1:=C*C*E
+
+S11:=INTTOSTR(A1)
+S12:=INTTOSTR(B1)
+S13:=INTTOSTR(C1)
+S14:=INTTOSTR(D1)
+
+S01:=STRSQRT(S11)
+S01:=S01+'-'+STRSQRT(S12)
+S01:=S01+'+'+STRSQRT(S13)
+S15:=STRSQRT(S14)
+S01:=STRTOFRAC(S01,S15)
+
+S10:=STRSQRT(INTTOSTR(E))
+S11:=STRSQRT(INTTOSTR(A2))
+S12:=STRSQRT(INTTOSTR(B2))
+S13:=STRSQRT(INTTOSTR(C2))
+S14:=STRSQRT(INTTOSTR(D2))
+
+S02:=S10+UMN+S11+'-'+S10+UMN+S12+'+'+S10+UMN+S13
+S14:=S10+UMN+S14
+
+S02:=STRTOFRAC(S02,S14)
+
+S03:=INTTOSTR(A)+'-'+INTTOSTR(B)+'+'+INTTOSTR(C)
+S10:=INTTOSTR(D)
+
+S03:=STRTOFRAC(S03,S10)+' = '+INTTOSTR(X)
+
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+PDS03:=S03
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='x='
+
+%O
+
+%Z
+
+
+//******************* Z0601
+
+#Z 0502 C разностью квадратов под корнем
+
+//   #V Peremennue
+//   #G -generaciya peremennih
+//   #U  usloviya
+//   #C Vichislenya
+//   #F formirovanie zadachi
+//   #P Podskazki
+//   #O Zadanie voprosa
+
+#K konstanti
+PLS='+'
+DEL=':'
+UMN=CHR(183)
+MNS='-'
+PRB=' '
+%K
+
+#V Peremennue
+
+A,B,C,D,E,X,A1,B1,C1,D1,A2,B2,C2,D2:INTEGER
+
+S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18:STRING
+%V
+
+#G -generaciya peremennih
+
+A:=GENER(100,900,<>0)
+A1:=A*A
+B:=GENER(2,10,<>0)
+
+A2:=A+B*B
+B2:=A
+
+S11:=STRSQRT(INTTOSTR(A2))
+S12:=STRSQRT(INTTOSTR(B2))
+
+S13:=S11+'+'+S12
+S14:=S11+'-'+S12
+
+S16:=VSKOBKI(S13)
+S17:=VSKOBKI(S14)
+
+S15:=STRSQRT(S16)+UMN+STRSQRT(S17)
+
+S01:=S15
+
+S15:=INTTOSTR(A2)+'-'+INTTOSTR(B2)
+S02:=STRSQRT(S15)+' = '+STRSQRT(INTTOSTR(B*B))+' = '+INTTOSTR(B)
+
+
+X:=B
+
+%G
+
+#U  usloviya
+
+%U
+
+#C Vichislenya
+%C
+
+#F formirovanie zadachi
+
+ZAD01:=S01
+%F
+  
+#P Podskazki 
+
+PDS01:=S01
+PDS02:=S02
+
+%P
+
+#O Zadanie voprosa
+Kolstrk:=1  
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=X
+
+HZ1:=34
+HZ2:=20
+HZ3:=20
+HZ5:=10
+
+NPS01:='x='
+
+%O
+
+%Z
+
+
+//******************* Z0602
