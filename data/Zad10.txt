@@ -1,4 +1,55 @@
-#Z 1001 Предел (раскрытие неопределенности)
+#Z 1001 Предел линейной функции
+#K konstanti
+PLS='+'
+MNS='-'
+PRB=' '
+%K
+#V Peremennue
+A, B, X0, ANS: INTEGER
+S01, S02, S03: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  A := GENER(-10, 10, <>0)
+  B := GENER(-20, 20, <>0)
+  X0 := GENER(-10, 10, <>0)
+UNTIL (A <> 0) AND (X0 <> 0)
+// Вычисляем ответ: A*X0 + B
+ANS := A * X0 + B
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+// Выражение под пределом: A*x + B
+S01 := VIR1(A, 'x', B)
+// Формируем условие
+S02 := 'lim(' + S01 + ') при x->' + INTTOSTR(X0)
+ZAD01 := S02
+%F
+#P Podskazki
+PDS01 := S02
+// Подсказка 1: подставляем x0 вместо x
+S03 := INTTOSTR(A) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(B) + ')'
+PDS02 := 'Подставляем x = ' + INTTOSTR(X0) + ':'
+PDS03 := S03 + ' = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=20
+HZ2:=15
+HZ3:=15
+HZ5:=10
+NPS01:='rez='
+%O
+%Z
+
+#Z 1002 Предел (раскрытие неопределенности)
 #K konstanti
 PLS='+'
 DEL=':'
