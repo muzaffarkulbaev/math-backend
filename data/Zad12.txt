@@ -1,0 +1,114 @@
+#Z 1201 Простейшее показательное уравнение
+#K konstanti
+PLS='+'
+MNS='-'
+PRB=' '
+%K
+#V Peremennue
+A, K, B, ANS: INTEGER
+S01, S02: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  A := GENER(2, 5, <>0)
+  K := GENER(2, 6, <>0)
+UNTIL (A > 1) AND (K > 1)
+// Уравнение a^x = a^k = B, значит x = K
+B := 1
+FOR I := 1 TO K
+  B := B * A
+ENDFOR
+ANS := K
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+// Левая часть: a^x
+S01 := STRPOWER(INTTOSTR(A), 'x')
+// Правая часть — просто число B
+ZAD01 := S01 + ' = ' + INTTOSTR(B)
+%F
+#P Podskazki
+PDS01 := S01 + ' = ' + INTTOSTR(B)
+// Подсказка 1: представляем правую часть как степень того же основания
+S02 := STRPOWER(INTTOSTR(A), INTTOSTR(K))
+PDS02 := INTTOSTR(B) + ' = ' + S02
+// Подсказка 2: приравниваем показатели
+PDS03 := S01 + ' = ' + S02
+PDS04 := 'Значит x = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=20
+HZ2:=15
+HZ3:=15
+HZ5:=10
+NPS01:='x='
+%O
+%Z
+
+#Z 1202 Показательное уравнение с линейным показателем
+#K konstanti
+PLS='+'
+MNS='-'
+PRB=' '
+%K
+#V Peremennue
+A, K, B, C, RIGHT_VAL, ANS: INTEGER
+S01, S02, S03, S04: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  A := GENER(2, 4, <>0)
+  K := GENER(2, 3, <>0)
+  ANS := GENER(-3, 4, <>0)
+  B := GENER(-3, 3, <>0)
+  // Целевая степень правой части
+  C := K * ANS + B
+UNTIL (A > 1) AND (K > 0) AND (C > 0) AND (C < 8)
+// Правая часть: A^C
+RIGHT_VAL := 1
+FOR I := 1 TO C
+  RIGHT_VAL := RIGHT_VAL * A
+ENDFOR
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+// Показатель Kx + B
+S01 := VIR1(K, 'x', B)
+// Левая часть: A^(Kx+B)
+S02 := STRPOWER(INTTOSTR(A), S01)
+ZAD01 := S02 + ' = ' + INTTOSTR(RIGHT_VAL)
+%F
+#P Podskazki
+PDS01 := S02 + ' = ' + INTTOSTR(RIGHT_VAL)
+// Подсказка 1: представляем правую часть как A^C
+S03 := STRPOWER(INTTOSTR(A), INTTOSTR(C))
+PDS02 := INTTOSTR(RIGHT_VAL) + ' = ' + S03
+// Подсказка 2: приравниваем показатели
+PDS03 := S01 + ' = ' + INTTOSTR(C)
+// Подсказка 3: решаем линейное уравнение
+PDS04 := 'x = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=25
+HZ2:=18
+HZ3:=18
+HZ5:=10
+NPS01:='x='
+%O
+%Z
