@@ -1,0 +1,92 @@
+#Z 1301 Наибольший общий делитель
+#K konstanti
+PLS='+'
+PRB=' '
+%K
+#V Peremennue
+A, B, ANS, M, N, G: INTEGER
+S01: STRING
+%V
+#G generaciya peremennih
+// Гарантируем интересный НОД >= 2
+REPEAT
+  G := GENER(2, 12, <>0)
+  M := GENER(2, 10, <>0)
+  N := GENER(2, 10, <>0)
+UNTIL (NOD(M, N) = 1) AND (M <> N) AND (G > 1)
+// A и B — числа с заданным НОД = G
+A := G * M
+B := G * N
+ANS := NOD(A, B)
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+ZAD01 := 'Найти НОД(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ')'
+%F
+#P Podskazki
+PDS01 := 'Найти НОД(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ')'
+PDS02 := 'Используем алгоритм Евклида:'
+PDS03 := 'НОД(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ') = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=20
+HZ2:=15
+HZ3:=15
+HZ5:=10
+NPS01:='НОД='
+%O
+%Z
+
+#Z 1302 Наименьшее общее кратное
+#K konstanti
+PLS='+'
+PRB=' '
+%K
+#V Peremennue
+A, B, ANS, M, N, G: INTEGER
+S01: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  G := GENER(2, 8, <>0)
+  M := GENER(2, 7, <>0)
+  N := GENER(2, 7, <>0)
+UNTIL (NOD(M, N) = 1) AND (M <> N) AND (G > 1)
+A := G * M
+B := G * N
+ANS := NOK(A, B)
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+ZAD01 := 'Найти НОК(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ')'
+%F
+#P Podskazki
+PDS01 := 'Найти НОК(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ')'
+PDS02 := 'Формула: НОК(a, b) = a*b / НОД(a, b)'
+PDS03 := 'НОД(' + INTTOSTR(A) + ', ' + INTTOSTR(B) + ') = ' + INTTOSTR(NOD(A, B))
+PDS04 := 'НОК = ' + INTTOSTR(A) + '*' + INTTOSTR(B) + ' / ' + INTTOSTR(NOD(A, B)) + ' = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=1
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=20
+HZ2:=15
+HZ3:=15
+HZ5:=10
+NPS01:='НОК='
+%O
+%Z
