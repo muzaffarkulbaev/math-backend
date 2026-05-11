@@ -1,0 +1,116 @@
+#Z 1101 Производная квадратной функции в точке
+#K konstanti
+PLS='+'
+MNS='-'
+PRB=' '
+%K
+#V Peremennue
+A, B, C, X0, ANS: INTEGER
+S01, S02, S03, S04: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  A := GENER(-5, 5, <>0)
+  B := GENER(-10, 10, <>0)
+  C := GENER(-10, 10, <>0)
+  X0 := GENER(-5, 5, <>0)
+UNTIL (A <> 0) AND (X0 <> 0)
+// Производная: f'(x) = 2Ax + B
+// В точке x0: f'(x0) = 2*A*x0 + B
+ANS := 2 * A * X0 + B
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+// Исходная функция f(x) = Ax^2 + Bx + C
+S01 := VIR2(A, 'x', B, C)
+ZAD01 := 'f(x) = ' + S01
+ZAD02 := 'Найти f`(' + INTTOSTR(X0) + ')'
+%F
+#P Podskazki
+PDS01 := 'f(x) = ' + S01
+// Подсказка 1: формула производной
+S02 := VIR1(2*A, 'x', B)
+PDS02 := 'f`(x) = ' + S02
+// Подсказка 2: подстановка x0
+PDS03 := 'f`(' + INTTOSTR(X0) + ') = ' + INTTOSTR(2*A) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(B) + ')'
+// Подсказка 3: ответ
+PDS04 := 'f`(' + INTTOSTR(X0) + ') = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=2
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=30
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='f`(x0)='
+%O
+%Z
+
+#Z 1102 Производная произведения линейных функций
+#K konstanti
+PLS='+'
+MNS='-'
+PRB=' '
+%K
+#V Peremennue
+A, B, C, D, X0, ANS: INTEGER
+P, Q: INTEGER
+S01, S02, S03, S04, S05: STRING
+%V
+#G generaciya peremennih
+REPEAT
+  A := GENER(-5, 5, <>0)
+  B := GENER(-10, 10, <>0)
+  C := GENER(-5, 5, <>0)
+  D := GENER(-10, 10, <>0)
+  X0 := GENER(-3, 3, <>0)
+UNTIL (A <> 0) AND (C <> 0) AND (X0 <> 0)
+// (Ax + B)(Cx + D) = A*C*x^2 + (A*D + B*C)*x + B*D
+// производная = 2*A*C*x + (A*D + B*C)
+// коэффициенты раскрытого вида
+P := 2 * A * C       // коэф при x в производной
+Q := A * D + B * C   // свободный член производной
+// значение в точке x0
+ANS := P * X0 + Q
+%G
+#U usloviya
+%U
+#C Vichislenya
+%C
+#F formirovanie zadachi
+S01 := VSKOBKI(VIR1(A, 'x', B))
+S02 := VSKOBKI(VIR1(C, 'x', D))
+ZAD01 := 'f(x) = ' + S01 + S02
+ZAD02 := 'Найти f`(' + INTTOSTR(X0) + ')'
+%F
+#P Podskazki
+PDS01 := 'f(x) = ' + S01 + S02
+// Подсказка 1: раскрытие скобок
+S03 := VIR2(A*C, 'x', A*D + B*C, B*D)
+PDS02 := 'Раскрываем: f(x) = ' + S03
+// Подсказка 2: производная
+S04 := VIR1(P, 'x', Q)
+PDS03 := 'f`(x) = ' + S04
+// Подсказка 3: подстановка
+PDS04 := 'f`(' + INTTOSTR(X0) + ') = ' + INTTOSTR(P) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(Q) + ') = ' + INTTOSTR(ANS)
+%P
+#O Zadanie voprosa
+Kolstrk:=2
+TipOtv:=1
+Kolx:=1
+Kolp:=0
+X01:=ANS
+HZ1:=30
+HZ2:=20
+HZ3:=20
+HZ5:=10
+NPS01:='f`(x0)='
+%O
+%Z
