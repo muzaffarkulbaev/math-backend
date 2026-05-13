@@ -3,7 +3,6 @@
 PLS='+'
 MNS='-'
 PRB=' '
-UMN=CHR(183)
 %K
 #V Peremennue
 A, B, C, X0, ANS: INTEGER
@@ -113,6 +112,7 @@ NPS01:=NPSTR
 PLS='+'
 MNS='-'
 PRB=' '
+UMN=CHR(183)
 %K
 #V Peremennue
 A, K, X0, B, ANS: INTEGER
