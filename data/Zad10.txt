@@ -23,10 +23,8 @@ ANS := A * X0 + B
 #F formirovanie zadachi
 // Выражение под пределом: A*x + B
 S01 := VIR1(A, 'x', B)
-// Подстрочник «x -> X0» под словом lim
-SUB := '!V{$x->' + INTTOSTR(X0) + '}#'
-// Формируем условие: lim_{x->X0} (Ax + B)
-S02 := 'li' + SUB + 'm(' + S01 + ')'
+SUB := '!U{lim$x->' + INTTOSTR(X0) + '}#'
+S02 := SUB + '(' + S01 + ')'
 ZAD01 := S02
 %F
 #P Podskazki
@@ -48,7 +46,6 @@ HZ5:=10
 NPS01:='rez='
 %O
 %Z
-
 #Z 1002 Предел (раскрытие неопределенности)
 #K konstanti
 PLS='+'
@@ -80,10 +77,8 @@ ANS := A - B
 // Числитель и знаменатель
 S01 := VIR2(1, 'x', C, D)
 S02 := VIR1(1, 'x', A1)
-// Подстрочник под lim
-SUB := '!V{$x->' + INTTOSTR(A) + '}#'
-// lim_{x->a} (числитель / знаменатель)
-S03 := 'li' + SUB + 'm' + STRTOFRAC(S01, S02)
+SUB := '!U{lim$x->' + INTTOSTR(A) + '}#'
+S03 := SUB + STRTOFRAC(S01, S02)
 ZAD01 := S03
 %F
 #P Podskazki
@@ -91,9 +86,8 @@ PDS01 := S03
 // Подсказка 1: разложение числителя
 S04 := VSKOBKI(VIR1(1, 'x', A1)) + UMN + VSKOBKI(VIR1(1, 'x', B1))
 S05 := VSKOBKI(S02)
-PDS02 := 'li' + SUB + 'm' + STRTOFRAC(S04, S05)
-// Подсказка 2: после сокращения
-PDS03 := 'li' + SUB + 'm(' + VIR1(1, 'x', B1) + ')'
+PDS02 := SUB + STRTOFRAC(S04, S05)
+PDS03 := SUB + '(' + VIR1(1, 'x', B1) + ')'
 // Подсказка 3: подстановка
 PDS04 := INTTOSTR(A) + ' - ' + INTTOSTSKOB(B) + ' = ' + INTTOSTR(ANS)
 %P
