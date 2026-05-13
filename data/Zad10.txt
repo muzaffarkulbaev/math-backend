@@ -26,7 +26,7 @@ S01 := VIR1(A, 'x', B)
 // Подстрочник «x -> X0» под словом lim
 SUB := '!V{$x->' + INTTOSTR(X0) + '}#'
 // Формируем условие: lim_{x->X0} (Ax + B)
-S02 := 'lim' + SUB + '(' + S01 + ')'
+S02 := 'li' + SUB + 'm(' + S01 + ')'
 ZAD01 := S02
 %F
 #P Podskazki
@@ -83,7 +83,7 @@ S02 := VIR1(1, 'x', A1)
 // Подстрочник под lim
 SUB := '!V{$x->' + INTTOSTR(A) + '}#'
 // lim_{x->a} (числитель / знаменатель)
-S03 := 'lim' + SUB + STRTOFRAC(S01, S02)
+S03 := 'li' + SUB + 'm' + STRTOFRAC(S01, S02)
 ZAD01 := S03
 %F
 #P Podskazki
@@ -91,9 +91,9 @@ PDS01 := S03
 // Подсказка 1: разложение числителя
 S04 := VSKOBKI(VIR1(1, 'x', A1)) + UMN + VSKOBKI(VIR1(1, 'x', B1))
 S05 := VSKOBKI(S02)
-PDS02 := 'lim' + SUB + STRTOFRAC(S04, S05)
+PDS02 := 'li' + SUB + 'm' + STRTOFRAC(S04, S05)
 // Подсказка 2: после сокращения
-PDS03 := 'lim' + SUB + '(' + VIR1(1, 'x', B1) + ')'
+PDS03 := 'li' + SUB + 'm(' + VIR1(1, 'x', B1) + ')'
 // Подсказка 3: подстановка
 PDS04 := INTTOSTR(A) + ' - ' + INTTOSTSKOB(B) + ' = ' + INTTOSTR(ANS)
 %P
