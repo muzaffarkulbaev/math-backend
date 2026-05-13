@@ -3,6 +3,7 @@
 PLS='+'
 MNS='-'
 PRB=' '
+UMN=CHR(183)
 %K
 #V Peremennue
 A, B, C, X0, ANS: INTEGER
