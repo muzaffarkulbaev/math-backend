@@ -6,7 +6,7 @@ PRB=' '
 %K
 #V Peremennue
 A, B, X0, ANS: INTEGER
-S01, S02, S03: STRING
+S01, S02, S03, SUB: STRING
 %V
 #G generaciya peremennih
 REPEAT
@@ -14,7 +14,6 @@ REPEAT
   B := GENER(-20, 20, <>0)
   X0 := GENER(-10, 10, <>0)
 UNTIL (A <> 0) AND (X0 <> 0)
-// Вычисляем ответ: A*X0 + B
 ANS := A * X0 + B
 %G
 #U usloviya
@@ -24,13 +23,14 @@ ANS := A * X0 + B
 #F formirovanie zadachi
 // Выражение под пределом: A*x + B
 S01 := VIR1(A, 'x', B)
-// Формируем условие
-S02 := 'lim(' + S01 + ') при x->' + INTTOSTR(X0)
+// Подстрочник «x -> X0» под словом lim
+SUB := '!V{$x->' + INTTOSTR(X0) + '}#'
+// Формируем условие: lim_{x->X0} (Ax + B)
+S02 := 'lim' + SUB + '(' + S01 + ')'
 ZAD01 := S02
 %F
 #P Podskazki
 PDS01 := S02
-// Подсказка 1: подставляем x0 вместо x
 S03 := INTTOSTR(A) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(B) + ')'
 PDS02 := 'Подставляем x = ' + INTTOSTR(X0) + ':'
 PDS03 := S03 + ' = ' + INTTOSTR(ANS)
@@ -59,12 +59,12 @@ PRB=' '
 %K
 #V Peremennue
 A, B, C, D, A1, B1, ANS: INTEGER
-S01, S02, S03, S04, S05, S06: STRING
+S01, S02, S03, S04, S05, S06, SUB: STRING
 %V
 #G generaciya peremennih
 REPEAT
-A := GENER(-20, 20, <>0)
-B := GENER(-20, 20, <>0)
+  A := GENER(-20, 20, <>0)
+  B := GENER(-20, 20, <>0)
 UNTIL A <> B
 A1 := A * (-1)
 B1 := B * (-1)
@@ -77,25 +77,23 @@ ANS := A - B
 #C Vichislenya
 %C
 #F formirovanie zadachi
-// Числитель: x^2 + Cx + D
+// Числитель и знаменатель
 S01 := VIR2(1, 'x', C, D)
-// Знаменатель: x - a
 S02 := VIR1(1, 'x', A1)
-// Дробь через STRTOFRAC — отрисуется двухэтажно
-S03 := 'lim ' + STRTOFRAC(S01, S02) + ' при x->' + INTTOSTR(A)
+// Подстрочник под lim
+SUB := '!V{$x->' + INTTOSTR(A) + '}#'
+// lim_{x->a} (числитель / знаменатель)
+S03 := 'lim' + SUB + STRTOFRAC(S01, S02)
 ZAD01 := S03
 %F
 #P Podskazki
 PDS01 := S03
-
-// Подсказка 1: разложение числителя на множители, тоже в виде дроби
+// Подсказка 1: разложение числителя
 S04 := VSKOBKI(VIR1(1, 'x', A1)) + UMN + VSKOBKI(VIR1(1, 'x', B1))
 S05 := VSKOBKI(S02)
-PDS02 := 'lim ' + STRTOFRAC(S04, S05) + ' при x->' + INTTOSTR(A)
-
+PDS02 := 'lim' + SUB + STRTOFRAC(S04, S05)
 // Подсказка 2: после сокращения
-PDS03 := 'lim(' + VIR1(1, 'x', B1) + ') при x->' + INTTOSTR(A)
-
+PDS03 := 'lim' + SUB + '(' + VIR1(1, 'x', B1) + ')'
 // Подсказка 3: подстановка
 PDS04 := INTTOSTR(A) + ' - ' + INTTOSTSKOB(B) + ' = ' + INTTOSTR(ANS)
 %P
