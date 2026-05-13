@@ -112,23 +112,27 @@ NPS01:=NPSTR
 PLS='+'
 MNS='-'
 PRB=' '
-UMN=CHR(183)
 %K
 #V Peremennue
-A, K, X0, B, ANS: INTEGER
-S01, S02, S03, S04, S05: STRING
+A, AA, K, X0, B, ANS: INTEGER
+S01, S02, S03, S04: STRING
 NPSTR: STRING
 %V
 #G generaciya peremennih
 REPEAT
+  // Основание степени — целое число от 2 до 7 (не e, а просто число)
+  AA := GENER(2, 7, <>0)
+  // Коэффициент перед функцией
   A := GENER(-5, 5, <>0)
+  // Коэффициент при x в показателе
   K := GENER(-3, 3, <>0)
+  // Точка
   X0 := GENER(-3, 3, <>0)
-UNTIL (A <> 0) AND (K <> 0) AND (X0 <> 0)
+UNTIL (A <> 0) AND (K <> 0) AND (X0 <> 0) AND (AA >= 2)
 // Подбираем B так, чтобы K*X0 + B = 0
-// Тогда e^(K*x0+B) = e^0 = 1, и f'(x0) = A*K
+// Тогда AA^(K*X0+B) = AA^0 = 1, и f'(X0) = A*K*ln(AA)
 B := -K * X0
-// Ответ
+// Ответ — коэффициент при ln(AA)
 ANS := A * K
 %G
 #U usloviya
@@ -136,30 +140,31 @@ ANS := A * K
 #C Vichislenya
 %C
 #F formirovanie zadachi
-// Показатель степени: Kx + B
+// Показатель: Kx + B
 S01 := VIR1(K, 'x', B)
-// e^(Kx+B)
-S02 := STRPOWER('e', S01)
-// f(x) = A * e^(Kx+B)
-S03 := INTTOSTR(A) + UMN + S02
+// Основание^показатель
+S02 := STRPOWER(INTTOSTR(AA), S01)
+// f(x) = A * AA^(Kx+B)
+S03 := INTTOSTR(A) + '*' + S02
 ZAD01 := 'f(x) = ' + S03
-ZAD02 := 'Найти f`(' + INTTOSTR(X0) + ')'
-NPSTR := 'f`(' + INTTOSTR(X0) + ')='
+ZAD02 := 'Найти f`(' + INTTOSTR(X0) + ') / ln(' + INTTOSTR(AA) + ')'
+NPSTR := 'rez='
 %F
 #P Podskazki
 PDS01 := 'f(x) = ' + S03
-// Подсказка 1: формула производной (e^u)' = u' * e^u
-PDS02 := 'Используем правило: (e^u)` = u` * e^u'
+// Подсказка 1: правило (a^u)' = u' * ln(a) * a^u
+PDS02 := 'Правило: (a^u)` = u` * ln(a) * a^u'
 // Подсказка 2: производная показателя
 PDS03 := 'u = ' + S01 + ',  u` = ' + INTTOSTR(K)
-// Подсказка 3: общая формула производной
-S04 := INTTOSTR(A*K) + UMN + S02
+// Подсказка 3: полная производная
+S04 := INTTOSTR(A*K) + '*ln(' + INTTOSTR(AA) + ')*' + S02
 PDS04 := 'f`(x) = ' + S04
-// Подсказка 4: подстановка в точке x0
-S05 := INTTOSTR(K) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(B) + ') = 0'
-PDS05 := 'При x = ' + INTTOSTR(X0) + ':  показатель = ' + S05
-// Подсказка 5: финальный ответ
-PDS06 := 'f`(' + INTTOSTR(X0) + ') = ' + INTTOSTR(A*K) + '*e^0 = ' + INTTOSTR(A*K) + '*1 = ' + INTTOSTR(ANS)
+// Подсказка 4: подстановка
+PDS05 := 'При x = ' + INTTOSTR(X0) + ':  показатель = ' + INTTOSTR(K) + '*(' + INTTOSTR(X0) + ') + (' + INTTOSTR(B) + ') = 0'
+// Подсказка 5: упрощение
+PDS06 := 'f`(' + INTTOSTR(X0) + ') = ' + INTTOSTR(A*K) + '*ln(' + INTTOSTR(AA) + ')*1 = ' + INTTOSTR(A*K) + '*ln(' + INTTOSTR(AA) + ')'
+// Подсказка 6: финальный коэффициент
+PDS07 := 'Коэффициент при ln(' + INTTOSTR(AA) + ') равен ' + INTTOSTR(ANS)
 %P
 #O Zadanie voprosa
 Kolstrk:=2
