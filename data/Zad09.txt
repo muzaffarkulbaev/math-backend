@@ -34,7 +34,8 @@ ZAD01:=S01
 %F
   
 #P Podskazki
-PDS01:='S = '+INTTOSTR(A)+'*'+INTTOSTR(B)+' . S = '+INTTOSTR(S)
+PDS01:='S = '+INTTOSTR(A)+'*'+INTTOSTR(B). 
+'S = '+INTTOSTR(S)
 %P
 
 #O Zadanie voprosa
@@ -87,7 +88,8 @@ ZAD01:=S01
 %F
   
 #P Podskazki 
-PDS01:='Перимерт = 2*('+INTTOSTR(A)'+'+INTTOSTR(B)'). P = '+INTTOSTR(P)
+PDS01:='Перимерт = 2*('+INTTOSTR(A)'+'+INTTOSTR(B)')'
+'P = '+INTTOSTR(P)
 %P
 
 #O Zadanie voprosa
