@@ -88,7 +88,7 @@ ZAD01:=S01
 %F
   
 #P Podskazki 
-PDS01:='P = 2*('+INTTOSTR(A)+'+'+INTTOSTR(B)')'
+PDS01:='P = 2*('+INTTOSTR(A)+'+'+INTTOSTR(B)+')'
 PDS02:='P = '+INTTOSTR(P)
 %P
 
