@@ -1,4 +1,4 @@
-#Z 0901 Площадь прямоугольника
+#Z 0901 РџР»РѕС‰Р°РґСЊ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР°
 
 //   #V Peremennue
 //   #G generaciya peremennih
@@ -29,7 +29,7 @@ S:=A*B
 %C
 
 #F formirovanie zadachi
-S01:='Найти площадь прямоугольника со сторонами '+INTTOSTR(A)+' и '+INTTOSTR(B)
+S01:='РќР°Р№С‚Рё РїР»РѕС‰Р°РґСЊ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР° СЃРѕ СЃС‚РѕСЂРѕРЅР°РјРё '+INTTOSTR(A)+' Рё '+INTTOSTR(B)
 ZAD01:=S01
 %F
   
@@ -51,7 +51,7 @@ NPS01:='rez='
 
 //***********************
 
-#Z 0902 Периметр прямоугольника
+#Z 0902 РџРµСЂРёРјРµС‚СЂ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР°
 
 //   #V Peremennue
 //   #G generaciya peremennih
@@ -82,12 +82,12 @@ P:=2*(A+B)
 %C
 
 #F formirovanie zadachi
-S01:='Найти периметр прямоугольника со сторонами '+INTTOSTR(A)+' и '+INTTOSTR(B)
+S01:='РќР°Р№С‚Рё РїРµСЂРёРјРµС‚СЂ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР° СЃРѕ СЃС‚РѕСЂРѕРЅР°РјРё '+INTTOSTR(A)+' Рё '+INTTOSTR(B)
 ZAD01:=S01
 %F
   
 #P Podskazki 
-PDS01:='Перимерт = 2*('+INTTOSTR(A)'+'+INTTOSTR(B)'). P = '+INTTOSTR(P)
+PDS01:='РџРµСЂРёРјРµСЂС‚ = 2*('+INTTOSTR(A)'+'+INTTOSTR(B)'). P = '+INTTOSTR(P)
 %P
 
 #O Zadanie voprosa
